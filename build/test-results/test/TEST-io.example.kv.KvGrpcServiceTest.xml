@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.example.kv.KvGrpcServiceTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-04-02T13:14:34" hostname="KHOBAESS" time="1.378">
+  <properties/>
+  <testcase name="put_withNullValue_passesNullToRepository()" classname="io.example.kv.KvGrpcServiceTest" time="1.311"/>
+  <testcase name="delete_delegatesToRepository()" classname="io.example.kv.KvGrpcServiceTest" time="0.01"/>
+  <testcase name="get_keyWithNullValue_returnsFoundWithNoBytes()" classname="io.example.kv.KvGrpcServiceTest" time="0.019"/>
+  <testcase name="get_existingKey_returnsValue()" classname="io.example.kv.KvGrpcServiceTest" time="0.005"/>
+  <testcase name="get_missingKey_returnsNotFound()" classname="io.example.kv.KvGrpcServiceTest" time="0.005"/>
+  <testcase name="count_returnsTotalFromRepository()" classname="io.example.kv.KvGrpcServiceTest" time="0.005"/>
+  <testcase name="put_withValue_callsRepository()" classname="io.example.kv.KvGrpcServiceTest" time="0.006"/>
+  <testcase name="count_largeNumber_works()" classname="io.example.kv.KvGrpcServiceTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

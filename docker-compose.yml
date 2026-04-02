@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  tarantool:
+    image: tarantool/tarantool:3.2
+    container_name: tarantool
+    ports:
+      - "3301:3301"
+    volumes:
+      - ./tarantool/init.lua:/opt/tarantool/init.lua:ro
+    command: tarantool /opt/tarantool/init.lua
+    environment:
+      - TT_MEMTX_MEMORY=512000000
+    healthcheck:
+      test: ["CMD", "tarantool", "-e", "box.cfg{} os.exit(0)"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  kv-service:
+    build: .
+    container_name: kv-service
+    ports:
+      - "9090:9090"
+    environment:
+      - TARANTOOL_HOST=tarantool
+      - TARANTOOL_PORT=3301
+      - TARANTOOL_USERNAME=admin
+      - TARANTOOL_PASSWORD=secret
+    depends_on:
+      tarantool:
+        condition: service_healthy
